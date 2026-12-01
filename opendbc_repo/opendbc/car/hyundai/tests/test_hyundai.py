@@ -72,6 +72,13 @@ class TestHyundaiFingerprint(unittest.TestCase):
       CP = CarInterface.get_params(CAR.HYUNDAI_SONATA, fingerprint, [], False, False, False)
       assert CP.radarUnavailable != radar
 
+  def test_ioniq_5_n_keeps_stock_cruise_without_topology(self):
+    CP = CarInterface.get_params(CAR.HYUNDAI_IONIQ_5_N, gen_empty_fingerprint(), [], alpha_long=True, is_release=False, docs=False)
+    assert CP.pcmCruise
+    assert not CP.alphaLongitudinalAvailable
+    assert not CP.openpilotLongitudinalControl
+    assert not (CP.safetyConfigs[-1].safetyParam & HyundaiSafetyFlags.LONG)
+
   def test_alternate_limits(self):
     # Alternate lateral control limits, for high torque cars, verify Panda safety mode flag is set
     fingerprint = gen_empty_fingerprint()

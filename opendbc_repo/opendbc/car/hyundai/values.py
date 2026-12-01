@@ -711,6 +711,16 @@ class CAR(Platforms):
     ],
     CarSpecs(wheelbase=2.84, steerRatio=13.27),
   )
+  HYUNDAI_IONIQ_5_N = HyundaiCanFDPlatformConfig(
+    [
+      HyundaiCarDocs("Hyundai Ioniq 5 N (with HDA II) 2024", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_s]),
+                     support_type=SupportType.COMMUNITY, support_link="#community"),
+      HyundaiCarDocs("Hyundai Ioniq 5 N (with HDA II, US only) 2025", "Highway Driving Assist II", car_parts=CarParts.common([CarHarness.hyundai_s]),
+                     support_type=SupportType.COMMUNITY, support_link="#community"),
+    ],
+    CarSpecs(wheelbase=3.00, steerRatio=14.26, tireStiffnessFactor=1.3),
+    flags=HyundaiFlags.EV,
+  )
   KIA_SORENTO_2024 = HyundaiCanFDPlatformConfig(
     [
       HyundaiCarDocs("Kia Sorento (without HDA II) 2024-25", car_parts=CarParts.common([CarHarness.hyundai_a])),
